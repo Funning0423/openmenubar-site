@@ -1,0 +1,36 @@
+Non-Commercial License (Personal & Educational Use Only)
+
+Copyright (c) 2026 Funning0423
+
+1. Scope of Authorship
+This license applies strictly to the original source code, scripts, configuration
+files, and documentation authored by Funning0423 in this repository (the "Author Work").
+
+2. Permitted Use
+Permission is hereby granted, free of charge, to any individual to view, download,
+compile, and use the Author Work solely for personal learning, research, evaluation,
+and non-commercial purposes, provided that this copyright and license notice is
+preserved in all copies or substantial portions of the Author Work.
+
+3. Commercial Use Prohibited
+Without prior express written authorization from Funning0423, you may NOT use the
+Author Work (in whole or in part, whether original, modified, or compiled/packaged)
+for any direct or indirect commercial purpose, including but not limited to:
+- Selling, sublicensing, renting, or distributing for a fee;
+- Integrating into commercial products, paid apps, or commercial SaaS/services;
+- Using in paid training courses or commercial redistribution;
+- Removing or obscuring authorship and license notices for redistribution.
+
+4. Third-Party Components & Assets
+This repository contains third-party open-source code and public assets that remain under their original licenses and ownership, including:
+- assets/home-morphicons.js: MIT License, Copyright (c) 2026 Guillermo (preserved in file header);
+- Public imagery (e.g., NASA PIA06193) and third-party service icons/brands (e.g., Claude, GitHub, YouTube, ChatGPT), which belong to their respective owners.
+This Non-Commercial License applies solely to the website code and product media authored by Funning0423.
+
+5. Disclaimer of Warranty & Limitation of Liability
+THE SOFTWARE AND DOCUMENTATION ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHOR
+BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.

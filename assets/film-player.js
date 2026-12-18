@@ -16,8 +16,8 @@
   };
   if (Object.values(assets).some(asset => asset.origin !== location.origin)) return;
   const tiers = {
-    '4k': {label: '4K · 90fps', id: '4k90', fallback: ['4k', 'hd', 'mobile', 'light']},
-    hd: {label: '1080p · 60fps', id: '1080p60', fallback: ['hd', 'mobile', 'light']},
+    '4k': {label: '4K · 90fps', id: '4k90', fallback: ['4k', 'hd']},
+    hd: {label: '1080p · 60fps', id: '1080p60', fallback: ['hd']},
     mobile: {label: '720p', id: '720p30', fallback: ['mobile', 'light']},
     light: {label: '480p', id: '480p30', fallback: ['light']}
   };
@@ -48,8 +48,7 @@
       const asset = new URL(url);
       return {url: new URL('assets/' + asset.pathname.split('/').pop() + asset.search, mirror).href, tier};
     });
-    // A mobile visitor on a slow network should get the lighter same-site video
-    // before retrying the higher bitrate on another host.
+    // Lower-resolution encodes are used only after an explicit selection.
     if (resolution === 'mobile' || resolution === 'light') return [...primary, mirrored.at(-1), ...mirrored.slice(0,-1)];
     return [primary[0], mirrored[0], ...primary.slice(1), ...mirrored.slice(1)];
   };
@@ -63,9 +62,7 @@
     if (picker) picker.value = candidate.tier;
   };
   const defaultResolution = () => {
-    const connection = window.navigator?.connection;
-    if (connection?.saveData || ['slow-2g', '2g', '3g'].includes(connection?.effectiveType)) return 'light';
-    if (matchMedia('(max-width: 767px), (hover: none) and (pointer: coarse)').matches) return 'mobile';
+    if (matchMedia('(max-width: 767px), (hover: none) and (pointer: coarse)').matches) return 'hd';
     const displayWidth = video.clientWidth * (window.devicePixelRatio || 1);
     return displayWidth > 1920 ? '4k' : 'hd';
   };

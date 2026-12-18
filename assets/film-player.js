@@ -25,7 +25,7 @@
   const picker = document.getElementById('film-resolution');
   const mirrorBases = {
     // Both paths at this revision contain the same bytes as the Pages encodes.
-    'openmenubar.funnyai.ggff.net': 'https://raw.githubusercontent.com/Funning0423/openmenubar-site/a8d0610d963186b7c3e4cf3c705ad32540d114ad/',
+    'openmenubar.funnyai.ggff.net': 'https://raw.githubusercontent.com/Funning0423/openmenubar-site/0875a03c14b128f3c18f78f02e9e4e827b3b3a66/',
     'funning0423.github.io': 'https://raw.githubusercontent.com/Funning0423/openmenubar-site/18998957987a12605c3d4f15764be900dc28a739/',
     'openmenubar-blc5zxcc.edgeone.dev': 'https://funning0423.github.io/openmenubar-site/'
   };

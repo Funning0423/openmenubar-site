@@ -121,7 +121,7 @@
     selectDefault();
     video.controls = false; video.preload = 'none'; video.load();
     overlay.hidden = false; button.disabled = false;
-    button.innerHTML = '<span aria-hidden="true">▷</span> 播放 ' + (video.dataset.durationLabel || '约 69 秒') + '短片';
+    button.innerHTML = '<span aria-hidden="true">▷</span> 播放 ' + (video.dataset.durationLabel || '约 50 秒') + '短片';
     setState('idle'); message(''); syncCaptions();
   };
   const failed = () => {
@@ -135,12 +135,26 @@
     if (!wantsPlay || document.hidden || !inViewport()) return;
     const compact = ['mobile', 'light'].includes(queue[candidateIndex]?.tier);
     const seeking = video.seeking || (switching && resumeTime > 0);
-    const timeout = compact ? (seeking ? 12000 : 6000) : (seeking ? 25000 : 10000);
+    const timeout = compact ? (seeking ? 18000 : 12000) : (seeking ? 40000 : 24000);
     watchdog = setTimeout(() => {
       watchdog = null;
-      if (wantsPlay && !document.hidden && inViewport()) advanceSource();
+      if (!wantsPlay || document.hidden || !inViewport() || video.readyState >= 3) return;
+      // A slow final response can still become playable. Only a media error should cancel it.
+      if (candidateIndex + 1 >= queue.length) {
+        message('网络较慢，短片仍在加载。也可以手动选择其他清晰度。');
+        if (webFallback) webFallback.hidden = false;
+        return;
+      }
+      advanceSource();
     }, timeout);
   };
+  let bufferedEnd = 0;
+  video.addEventListener('loadstart', () => { bufferedEnd = 0; });
+  video.addEventListener('progress', () => {
+    if (!wantsPlay || video.paused || !video.buffered.length || video.readyState >= 3) return;
+    const end = video.buffered.end(video.buffered.length - 1);
+    if (end > bufferedEnd) { bufferedEnd = end; armWatchdog(); }
+  });
   const playNative = id => {
     // The first play() runs directly in the trusted click/change event, including iOS.
     const playing = video.play();
